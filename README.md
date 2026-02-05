@@ -2,6 +2,8 @@
 
 Autonomous documentation generation for any existing codebase using Claude Code.
 
+Based on the research paper: [Autonomous Knowledge Synthesis: A Strategic Framework for Comprehensive Codebase Documentation](./docs/research/autonomous-knowledge-synthesis.md)
+
 ## Quick Start
 
 ### Option 1: Copy to Your Project
@@ -226,6 +228,21 @@ claude /doc-architecture scope=src/core
 ### Inaccurate Detection
 
 Manually update `CLAUDE.md` after initial generation.
+
+## Theory & Research
+
+This toolkit implements the framework described in [Autonomous Knowledge Synthesis](./docs/research/autonomous-knowledge-synthesis.md), which establishes:
+
+- **The Documentation Crisis** — Why documentation inevitably drifts from code
+- **Agentic OODA Loop** — How Claude Code's observe-orient-decide-act cycle enables autonomous analysis
+- **Context Engineering** — Managing token windows via incremental ingestion and `/compact`
+- **CLAUDE.md as Memory** — Persistent project configuration that anchors agent behavior
+- **Seven Documentation Layers** — Comprehensive coverage from architecture to end-user
+- **Diátaxis Framework** — Structuring user docs into tutorials, guides, reference, and explanation
+- **Custom Skills** — Encapsulating prompts into reproducible slash commands
+- **Continuous Documentation** — CI/CD integration for drift detection
+
+See [docs/research/](./docs/research/) for the full theoretical foundation.
 
 ## License
 
