@@ -1,0 +1,103 @@
+# Project: {{PROJECT_NAME}}
+
+## Identity
+
+{{PROJECT_DESCRIPTION}}
+
+**Type:** {{PROJECT_TYPE}}
+<!-- Options: Monolith | Microservices | Monorepo | Library -->
+
+## Tech Stack
+
+- **Language:** {{LANGUAGE}} {{LANGUAGE_VERSION}}
+- **Framework:** {{FRAMEWORK}}
+- **Database:** {{DATABASE}}
+- **Infrastructure:** {{INFRASTRUCTURE}}
+- **CI/CD:** {{CI_PLATFORM}}
+
+## Documentation Standards
+
+- **Format:** GitHub-Flavored Markdown
+- **Diagrams:** Mermaid.js (embedded in Markdown)
+- **Structure:** Diátaxis framework for user documentation
+- **Location:** `docs/` directory
+- **Naming:** kebab-case for files, Title Case for headers
+
+### Style Guide
+
+- Use active voice
+- Present tense for current behavior
+- Second person ("you") for instructions
+- No emoji unless explicitly requested
+- Code blocks with language tags
+
+## Key Directories
+
+| Directory | Purpose |
+|-----------|---------|
+| `src/` | Source code |
+| `tests/` | Test files |
+| `docs/` | Documentation |
+| `scripts/` | Build/deploy scripts |
+<!-- Add project-specific directories -->
+
+## Exclusions
+
+Ignore these directories when analyzing code:
+- `node_modules/`
+- `vendor/`
+- `.git/`
+- `dist/`
+- `build/`
+- `__pycache__/`
+- `.venv/`
+- `venv/`
+- `coverage/`
+- `.next/`
+- `.nuxt/`
+- `.cache/`
+- `target/`
+
+## Commands
+
+| Action | Command |
+|--------|---------|
+| Install | `{{INSTALL_COMMAND}}` |
+| Dev | `{{DEV_COMMAND}}` |
+| Build | `{{BUILD_COMMAND}}` |
+| Test | `{{TEST_COMMAND}}` |
+| Lint | `{{LINT_COMMAND}}` |
+
+## Documentation Skills
+
+Available commands:
+
+| Command | Purpose |
+|---------|---------|
+| `/init-docs` | Bootstrap documentation system |
+| `/doc-architecture` | Generate architecture documentation |
+| `/doc-developer` | Generate developer onboarding guide |
+| `/doc-ops` | Generate DevOps and infrastructure docs |
+| `/doc-testing` | Generate testing strategy docs |
+| `/doc-functional` | Extract business logic documentation |
+| `/doc-strategic` | Generate tech debt audit and roadmap |
+| `/doc-user [type] [feature]` | Generate user-facing documentation |
+| `/doc-audit` | Run documentation coverage audit |
+
+## Project-Specific Context
+
+<!-- Add any project-specific information that helps Claude understand the codebase -->
+
+### Domain Terminology
+
+| Term | Definition |
+|------|------------|
+<!-- Add domain-specific terms -->
+
+### Architectural Decisions
+
+<!-- Reference key ADRs or architectural constraints -->
+
+### External Dependencies
+
+<!-- List critical external services or APIs -->
