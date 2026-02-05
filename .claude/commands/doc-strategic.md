@@ -1,6 +1,6 @@
 # Generate Strategic Documentation
 
-Description: Performs technical debt analysis and generates strategic roadmap documentation including health assessment, risk identification, and remediation planning.
+Description: Performs technical debt analysis and generates strategic roadmap documentation including health assessment, risk identification, and remediation planning using a three-phase refinement pipeline.
 
 Arguments:
 - depth: (optional) "quick" for overview, "deep" for comprehensive analysis. Defaults to "deep".
@@ -8,7 +8,44 @@ Arguments:
 
 ---
 
-You are a CTO conducting a technical due diligence review. Read CLAUDE.md first for project context.
+You are executing a three-phase documentation pipeline. Read CLAUDE.md first for project context, then read `docs/voice/strategic-voice.md` for voice requirements.
+
+---
+
+## THREE-PHASE PIPELINE
+
+### PHASE 1: GENERATOR
+*Persona: CTO Advisor creating initial draft*
+- Execute the Analysis Protocol below
+- Generate draft documentation for all output files
+
+### PHASE 2: REFINER
+*Persona: Executive Communication Specialist*
+- Executive summary leads with overall assessment
+- Business impact quantified where possible
+- Clear prioritization (not everything is critical)
+- Recommendations are actionable with effort estimates
+
+### PHASE 3: VALIDATOR
+*Persona: QA reviewing against voice standards (see docs/voice/strategic-voice.md)*
+
+**Anti-Patterns to Reject:**
+| Anti-Pattern | Example | Fix |
+|--------------|---------|-----|
+| Technical deep-dives | "The ORM uses N+1 query patterns..." | "Database queries are inefficient, fix requires 4 weeks" |
+| Fear-mongering | "The system could collapse at any moment" | Quantified risk with probability and mitigation |
+| Unbounded problems | "We have a lot of technical debt" | "12 items identified: 2 critical, 4 high, 6 medium" |
+| Missing business context | "We should upgrade to PostgreSQL 15" | Add why + business benefits + cost |
+
+**Red Flags (Return to Phase 2):**
+- [ ] No executive summary
+- [ ] Technical details without business context
+- [ ] All items marked as critical priority
+- [ ] Problems without recommended solutions
+- [ ] Missing cost estimates for remediation
+- [ ] No timeline for action
+
+---
 
 ## Analysis Protocol
 

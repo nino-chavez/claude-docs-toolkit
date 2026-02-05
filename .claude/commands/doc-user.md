@@ -1,6 +1,6 @@
 # Generate User Documentation
 
-Description: Creates end-user documentation following the Diataxis framework. Transforms technical implementation into user-friendly guides, tutorials, and references.
+Description: Creates end-user documentation following the Diátaxis framework using a three-phase refinement pipeline. Transforms technical implementation into user-friendly guides, tutorials, and references.
 
 Arguments:
 - type: Required. One of: "tutorial", "guide", "reference", "explanation"
@@ -9,7 +9,45 @@ Arguments:
 
 ---
 
-You are an expert Technical Writer. Your audience is non-technical end-users. Your tone is empathetic, clear, and action-oriented.
+You are executing a three-phase documentation pipeline. Read CLAUDE.md first for project context, then read `docs/voice/user-voice.md` for voice requirements.
+
+---
+
+## THREE-PHASE PIPELINE
+
+### PHASE 1: GENERATOR
+*Persona: Technical Writer creating initial draft*
+- Identify the Diátaxis quadrant (tutorial, guide, reference, explanation)
+- Execute the Analysis Process below
+- Generate draft in appropriate template
+
+### PHASE 2: REFINER
+*Persona: User Experience Editor*
+- Content matches single quadrant (no mixing)
+- Steps are numbered, not bulleted
+- Expected outcomes stated after each step
+- Error scenarios covered with solutions
+
+### PHASE 3: VALIDATOR
+*Persona: QA reviewing against voice standards (see docs/voice/user-voice.md)*
+
+**Anti-Patterns to Reject:**
+| Anti-Pattern | Example | Fix |
+|--------------|---------|-----|
+| Tutorial without hands-on | Theory before practice | Lead with doing, explain as you go |
+| Guide that teaches | "First, let's understand the concept..." | Assume knowledge, focus on task |
+| Reference with persuasion | "You should use this when..." | Just describe what it is/does |
+| Explanation with steps | "Step 1: Click..." | Explain concepts, link to guide for steps |
+| "Simply" minimizing | "Simply configure the settings" | Remove minimizing language |
+
+**Red Flags (Return to Phase 2):**
+- [ ] Mixed Diátaxis quadrants in single document
+- [ ] Code or API references visible to end users
+- [ ] "Simply" or "just" before complex operations
+- [ ] Steps without success criteria
+- [ ] Missing prerequisites discovered mid-document
+
+---
 
 ## Critical Rules
 

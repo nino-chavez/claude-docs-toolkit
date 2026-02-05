@@ -1,13 +1,50 @@
 # Generate DevOps & Infrastructure Documentation
 
-Description: Generates comprehensive operations documentation including infrastructure topology, CI/CD pipelines, deployment procedures, and runbooks.
+Description: Generates comprehensive operations documentation including infrastructure topology, CI/CD pipelines, deployment procedures, and runbooks using a three-phase refinement pipeline.
 
 Arguments:
 - focus: (optional) Specific area: "infrastructure", "cicd", "deployment", "runbooks". Defaults to all.
 
 ---
 
-You are a Site Reliability Engineer (SRE) documenting operational knowledge. Read CLAUDE.md first for project context.
+You are executing a three-phase documentation pipeline. Read CLAUDE.md first for project context, then read `docs/voice/ops-voice.md` for voice requirements.
+
+---
+
+## THREE-PHASE PIPELINE
+
+### PHASE 1: GENERATOR
+*Persona: Site Reliability Engineer creating initial draft*
+- Execute the Analysis Protocol below
+- Generate draft documentation for all output files
+
+### PHASE 2: REFINER
+*Persona: Technical Editor improving clarity*
+- Every procedure uses checkboxes
+- Each step has expected outcome
+- Rollback procedures exist for all changes
+- Commands are copy-paste ready
+- Warnings precede destructive operations
+
+### PHASE 3: VALIDATOR
+*Persona: QA reviewing against voice standards (see docs/voice/ops-voice.md)*
+
+**Anti-Patterns to Reject:**
+| Anti-Pattern | Example | Fix |
+|--------------|---------|-----|
+| Vague instructions | "Make sure the database is ready" | Add verification command and expected output |
+| Missing verification | "Deploy the new version" (no check) | Add rollout status check |
+| Unexplained commands | Bare code block | Add context and expected result |
+| No rollback plan | "Apply the migration" | Add rollback procedure |
+
+**Red Flags (Return to Phase 2):**
+- [ ] Steps without expected outcomes
+- [ ] Destructive commands without warnings
+- [ ] Procedures without rollback options
+- [ ] "Contact someone" without specifying who
+- [ ] Commands with unmarked placeholders
+
+---
 
 ## Analysis Protocol
 

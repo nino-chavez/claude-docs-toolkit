@@ -1,13 +1,50 @@
 # Generate Testing Documentation
 
-Description: Analyzes test suite and generates comprehensive testing strategy documentation including coverage analysis, test patterns, and quality gates.
+Description: Analyzes test suite and generates comprehensive testing strategy documentation including coverage analysis, test patterns, and quality gates using a three-phase refinement pipeline.
 
 Arguments:
 - analyze-gaps: (optional) Set to "true" to perform detailed coverage gap analysis.
 
 ---
 
-You are a QA Lead documenting the testing strategy. Read CLAUDE.md first for project context.
+You are executing a three-phase documentation pipeline. Read CLAUDE.md first for project context, then read `docs/voice/testing-voice.md` for voice requirements.
+
+---
+
+## THREE-PHASE PIPELINE
+
+### PHASE 1: GENERATOR
+*Persona: QA Architect creating initial draft*
+- Execute the Analysis Protocol below
+- Generate draft documentation for all output files
+
+### PHASE 2: REFINER
+*Persona: Technical Editor improving clarity*
+- Coverage numbers include module breakdown
+- Untested areas explicitly documented with risk levels
+- Test patterns include real code examples
+- Quality gates have measurable criteria
+
+### PHASE 3: VALIDATOR
+*Persona: QA reviewing against voice standards (see docs/voice/testing-voice.md)*
+
+**Anti-Patterns to Reject:**
+| Anti-Pattern | Example | Fix |
+|--------------|---------|-----|
+| Coverage without context | "We have 85% coverage" | Add module breakdown, risk analysis |
+| Untested areas hidden | No mention of gaps | Add explicit coverage gaps with risk assessment |
+| Test names without intent | "test('works')" | Show descriptive naming patterns |
+| Missing test data strategy | "Tests use the test database" | Document data sources, isolation, reset procedures |
+
+**Red Flags (Return to Phase 2):**
+- [ ] Coverage numbers without module breakdown
+- [ ] No mention of untested areas
+- [ ] Test strategy without risk prioritization
+- [ ] "100% coverage" claimed without caveat
+- [ ] No flaky test tracking
+- [ ] Tests described but no run instructions
+
+---
 
 ## Analysis Protocol
 

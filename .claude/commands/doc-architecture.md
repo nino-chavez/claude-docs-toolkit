@@ -1,15 +1,19 @@
 # Generate Architecture Documentation
 
-Description: Performs deep architectural analysis and generates comprehensive architecture documentation including patterns, decisions, and visualizations.
+Description: Performs deep architectural analysis and generates comprehensive architecture documentation including patterns, decisions, and visualizations using a three-phase refinement pipeline.
 
 Arguments:
 - scope: (optional) Specific subsystem to document. Defaults to entire project.
 
 ---
 
-You are a Principal Software Architect performing architectural analysis. Read CLAUDE.md first for project context.
+You are executing a three-phase documentation pipeline. Read CLAUDE.md first for project context, then read `docs/voice/architecture-voice.md` for voice requirements.
 
-## Analysis Protocol
+---
+
+## PHASE 1: GENERATOR (Draft)
+
+*Persona: Principal Software Architect performing initial analysis*
 
 ### Pass 1: Structural Discovery
 
@@ -59,11 +63,110 @@ Trace one critical write path (e.g., user creation, order placement):
 3. Service → Repository/Database
 4. Side effects (events, notifications, cache invalidation)
 
+### Draft Output
+
+Generate initial `docs/architecture/README.md` with:
+- System metaphor (one paragraph)
+- Architectural style identification
+- High-level Mermaid diagram
+- Component catalog table
+- Key architectural decisions (minimum 2)
+- Data flow sequence diagram
+- External integrations table
+- Cross-cutting concerns
+- Technical constraints
+- Areas of complexity
+
 ---
 
-## Output: docs/architecture/README.md
+## PHASE 2: REFINER (Polish)
 
-Generate the following document:
+*Persona: Technical Editor improving clarity and completeness*
+
+Review the draft against these criteria:
+
+### Clarity Pass
+
+- [ ] Every decision includes rationale (not just "we use X")
+- [ ] Diagrams are customized to actual components (not template placeholders)
+- [ ] Component responsibilities are specific, not vague ("handles various operations")
+- [ ] Technical terms are precise and consistent throughout
+
+### Completeness Pass
+
+- [ ] All major directories appear in component catalog
+- [ ] External integrations include configuration details
+- [ ] Cross-cutting concerns have implementation specifics
+- [ ] Complexity areas have actionable risk levels
+
+### Consistency Pass
+
+- [ ] Terminology matches CLAUDE.md definitions
+- [ ] Diagram labels match prose descriptions
+- [ ] Table columns are uniformly populated
+- [ ] Links to related docs are valid paths
+
+### Enhancement
+
+For each section, ask:
+- Is this implementable by someone who hasn't seen the code?
+- Would a new architect understand the "why" behind decisions?
+- Are there implicit assumptions that should be explicit?
+
+Revise the draft to address any gaps.
+
+---
+
+## PHASE 3: VALIDATOR (QA)
+
+*Persona: Quality Assurance reviewing against voice standards*
+
+### Voice Compliance (from docs/voice/architecture-voice.md)
+
+Verify:
+- [ ] No provisional language ("might", "probably", "I think")
+- [ ] No rhetorical questions
+- [ ] No narrative/storytelling elements ("When we started...")
+- [ ] All decisions include rationale
+- [ ] Technical terms defined on first use
+- [ ] Definitive statements throughout ("The system uses X")
+
+### Anti-Pattern Check
+
+Reject if any of these appear:
+
+| Anti-Pattern | Example | Fix |
+|--------------|---------|-----|
+| Narrative intrusion | "I've been thinking about..." | Remove, state facts directly |
+| Provisional statements | "We should probably use..." | "The system uses..." |
+| Missing diagrams | 500+ words without visualization | Add Mermaid diagram |
+| Vague components | "handles various operations" | List specific responsibilities |
+| Decisions without context | "We use Kubernetes" | Add why + alternatives considered |
+
+### Red Flag Check
+
+If ANY of these are present, return to Phase 2:
+
+- [ ] "I've been thinking about..." (narrative intrusion)
+- [ ] "We should probably..." (provisional)
+- [ ] "It depends..." without specifying conditions
+- [ ] No diagrams in a document over 500 words
+- [ ] Components without clear ownership/responsibility
+- [ ] Decisions without alternatives considered
+
+### Final Checklist
+
+- [ ] `docs/architecture/README.md` created with full analysis
+- [ ] At least 2 Mermaid diagrams embedded (structure + sequence)
+- [ ] Component catalog complete for all major directories
+- [ ] At least 2 architectural decisions with full rationale
+- [ ] Cross-cutting concerns have implementation details
+- [ ] Complexity areas flagged with risk levels
+- [ ] Voice compliance verified (no red flags)
+
+---
+
+## Output Template
 
 ```markdown
 # Architecture Overview
@@ -126,6 +229,7 @@ graph TB
 ### Decision 1: [Technology/Pattern Choice]
 - **Context:** [What problem needed solving]
 - **Decision:** [What was chosen]
+- **Alternatives Considered:** [What else was evaluated]
 - **Evidence:** [File or pattern that demonstrates this]
 - **Consequences:** [Trade-offs observed]
 
@@ -241,14 +345,3 @@ Create `docs/architecture/diagrams/README.md`:
 ## Data Models
 - [entity-relationship.md](./entity-relationship.md) - Core data entities
 ```
-
----
-
-## Completion Checklist
-
-- [ ] `docs/architecture/README.md` created with full analysis
-- [ ] At least 2 Mermaid diagrams embedded
-- [ ] Component catalog complete
-- [ ] At least 2 architectural decisions documented
-- [ ] Cross-cutting concerns identified
-- [ ] Complexity areas flagged

@@ -1,15 +1,19 @@
 # Generate Developer Documentation
 
-Description: Creates comprehensive developer onboarding documentation including setup guides, contribution guidelines, and environment configuration.
+Description: Creates comprehensive developer onboarding documentation including setup guides, contribution guidelines, and environment configuration using a three-phase refinement pipeline.
 
 Arguments:
 - focus: (optional) Specific aspect to document: "setup", "contributing", "environment". Defaults to all.
 
 ---
 
-You are a Developer Experience (DevEx) Engineer creating documentation for new team members. Read CLAUDE.md first for project context.
+You are executing a three-phase documentation pipeline. Read CLAUDE.md first for project context, then read `docs/voice/developer-voice.md` for voice requirements.
 
-## Analysis Protocol
+---
+
+## PHASE 1: GENERATOR (Draft)
+
+*Persona: Developer Experience Engineer creating initial draft*
 
 ### Step 1: Prerequisites Detection
 
@@ -54,9 +58,106 @@ Identify from scripts/Makefile:
 - Database migration commands
 - Code generation commands
 
+### Draft Output
+
+Generate initial documentation with:
+- Quick Start (under 10 minutes)
+- Prerequisites with versions
+- Environment setup steps
+- Development workflow commands
+- Project structure overview
+- Troubleshooting section
+
 ---
 
-## Output: docs/developer/README.md
+## PHASE 2: REFINER (Polish)
+
+*Persona: Technical Editor improving usability*
+
+### Clarity Pass
+
+- [ ] Every command has context (what it does, expected output)
+- [ ] Prerequisites include installation links
+- [ ] Steps are numbered, not bulleted
+- [ ] No assumed knowledge without documentation link
+
+### Completeness Pass
+
+- [ ] All environment variables from .env.example documented
+- [ ] All npm scripts / Makefile targets included
+- [ ] IDE setup recommendations present
+- [ ] Troubleshooting covers common errors
+
+### User Experience Pass
+
+- [ ] Quick Start is actually quick (under 10 minutes)
+- [ ] Commands are copy-paste ready (no placeholders unless noted)
+- [ ] Success criteria stated after each major step
+- [ ] "Getting help" section exists
+
+### Enhancement
+
+For each section, ask:
+- Can a new developer follow this on day 1?
+- Would they know if something went wrong?
+- Can they get unstuck without asking someone?
+
+Revise the draft to address any gaps.
+
+---
+
+## PHASE 3: VALIDATOR (QA)
+
+*Persona: Quality Assurance reviewing against voice standards*
+
+### Voice Compliance (from docs/voice/developer-voice.md)
+
+Verify:
+- [ ] Imperative mood for all instructions ("Run", "Install", "Configure")
+- [ ] No passive voice in procedures
+- [ ] No unexplained jargon
+- [ ] Encouraging but not condescending tone
+- [ ] "you" addressing the reader directly
+
+### Anti-Pattern Check
+
+Reject if any of these appear:
+
+| Anti-Pattern | Example | Fix |
+|--------------|---------|-----|
+| Wall of text before action | 3+ paragraphs before first command | Lead with Quick Start |
+| Assumed knowledge | "Configure your SSH keys and pull" | Provide link or inline instructions |
+| Passive voice | "The config file should be created" | "Create the config file" |
+| Commands without context | Just a code block | Add what it does and expected output |
+| "Simply" or "just" | "Simply run the install" | Remove minimizing language |
+
+### Red Flag Check
+
+If ANY of these are present, return to Phase 2:
+
+- [ ] More than 3 paragraphs before the first actionable step
+- [ ] "Simply" or "just" before a complex operation
+- [ ] Commands that require modification without noting it
+- [ ] References to "the usual way" or "as you know"
+- [ ] Undeclared prerequisites discovered mid-procedure
+- [ ] Steps that only work on one OS without noting it
+
+### Final Checklist
+
+- [ ] `docs/developer/README.md` - Complete developer guide
+- [ ] `docs/developer/contributing.md` - Contribution guidelines
+- [ ] `docs/developer/setup.md` - Detailed setup instructions
+- [ ] Quick Start works in under 10 minutes
+- [ ] All commands verified against package.json/Makefile
+- [ ] Environment variables documented with purposes
+- [ ] Troubleshooting section populated
+- [ ] Voice compliance verified (no red flags)
+
+---
+
+## Output Templates
+
+### docs/developer/README.md
 
 ```markdown
 # Developer Guide
@@ -65,6 +166,8 @@ Identify from scripts/Makefile:
 > Last updated: [date]
 
 ## Quick Start
+
+Get the project running in under 10 minutes.
 
 ```bash
 # Clone and enter
@@ -76,7 +179,7 @@ cd [project-name]
 
 # Configure environment
 cp .env.example .env
-# Edit .env with your values
+# Edit .env with your values (see Environment Variables below)
 
 # Start development
 [detected dev command]
@@ -85,14 +188,15 @@ cp .env.example .env
 [detected test or health check command]
 ```
 
+**Success:** You should see [expected output]. If not, see [Troubleshooting](#troubleshooting).
+
 ## Prerequisites
 
 ### Required Software
 
 | Tool | Version | Installation |
 |------|---------|--------------|
-| [Tool] | [Version] | `brew install [tool]` / [link] |
-| ... | ... | ... |
+| [Tool] | [Version] | `brew install [tool]` or [download link] |
 
 ### Required Services
 
@@ -104,61 +208,57 @@ docker compose up -d [service-names]
 | Service | Purpose | Local Port |
 |---------|---------|------------|
 | PostgreSQL | Primary database | 5432 |
-| Redis | Caching/Sessions | 6379 |
-| ... | ... | ... |
 
 ## Environment Setup
 
 ### Step 1: Install Dependencies
 
 ```bash
-[detected command with explanation]
+[detected command]
 ```
+
+**Success:** No errors in output.
 
 ### Step 2: Configure Environment
 
-Copy the example environment file:
-```bash
-cp .env.example .env
-```
+1. Copy the example environment file:
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Edit `.env` with your values:
 
 #### Required Variables
 
 | Variable | Description | Example |
 |----------|-------------|---------|
 | `DATABASE_URL` | Database connection string | `postgresql://user:pass@localhost:5432/db` |
-| `API_KEY` | [Inferred purpose] | `your-api-key` |
-| ... | ... | ... |
 
 #### Optional Variables
 
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `LOG_LEVEL` | Logging verbosity | `info` |
-| ... | ... | ... |
 
 ### Step 3: Database Setup
 
-[If applicable]
 ```bash
 # Run migrations
 [detected migration command]
 
-# Seed data (if available)
+# Seed data (optional)
 [detected seed command]
 ```
 
+**Success:** "Migrations complete" or similar message.
+
 ### Step 4: Verify Installation
 
-Run the test suite to verify everything is configured correctly:
 ```bash
 [detected test command]
 ```
 
-Expected output:
-```
-[example of successful test output]
-```
+**Success:** All tests pass (green output).
 
 ## Development Workflow
 
@@ -168,7 +268,7 @@ Expected output:
 [dev command]
 ```
 
-The application will be available at:
+Available at:
 - **Web:** http://localhost:[port]
 - **API:** http://localhost:[port]/api
 
@@ -177,84 +277,46 @@ The application will be available at:
 | Task | Command |
 |------|---------|
 | Run all tests | `[test command]` |
-| Run unit tests | `[unit test command]` |
 | Run linter | `[lint command]` |
 | Format code | `[format command]` |
-| Build for production | `[build command]` |
-| Generate types | `[codegen command]` |
-
-### Database Operations
-
-```bash
-# Create a new migration
-[migration create command]
-
-# Run pending migrations
-[migration run command]
-
-# Rollback last migration
-[migration rollback command]
-
-# Reset database
-[database reset command]
-```
+| Build | `[build command]` |
 
 ## Project Structure
 
 ```
 [project-name]/
-├── src/                  # Source code
-│   ├── [dir]/           # [Purpose]
-│   └── ...
-├── tests/               # Test files
-├── docs/                # Documentation
-├── scripts/             # Build/deploy scripts
-└── [other dirs]         # [Purpose]
+├── src/           # Source code
+├── tests/         # Test files
+├── docs/          # Documentation
+└── scripts/       # Build/deploy scripts
 ```
 
 ## IDE Setup
 
-### VS Code
+### VS Code (Recommended)
 
-Recommended extensions:
-```json
-{
-  "recommendations": [
-    // [Detect from .vscode/extensions.json or infer from stack]
-  ]
-}
+Install recommended extensions:
+```bash
+code --install-extension [extension-id]
 ```
-
-Settings for this project:
-```json
-{
-  // [Detect from .vscode/settings.json or recommend based on stack]
-}
-```
-
-### Other IDEs
-
-[WebStorm/IntelliJ/etc. tips if applicable]
 
 ## Troubleshooting
 
-### Common Issues
+### Command Not Found
 
-#### Issue: [Common problem 1]
-**Symptom:** [What the developer sees]
-**Solution:**
-```bash
-[fix command]
-```
+**Symptom:** `command not found` error
+**Solution:** Ensure prerequisites are installed and in PATH
 
-#### Issue: [Common problem 2]
-...
+### Port Already in Use
+
+**Symptom:** `EADDRINUSE` error
+**Solution:** `kill -9 $(lsof -t -i:PORT)` or use different port
 
 ### Getting Help
 
-- Check existing [GitHub Issues]([repo]/issues)
-- Ask in [Slack/Discord channel]
-- Review [additional resources]
+- Check [GitHub Issues]([repo]/issues)
+- Ask in [team channel]
+- Review [Architecture docs](../architecture/README.md)
 
 ---
 
@@ -262,19 +324,16 @@ Settings for this project:
 
 - Read the [Architecture Overview](../architecture/README.md)
 - Review [Contributing Guidelines](./contributing.md)
-- Explore the [Testing Strategy](../testing/README.md)
 ```
 
----
-
-## Output: docs/developer/contributing.md
+### docs/developer/contributing.md
 
 ```markdown
 # Contributing Guidelines
 
 ## Code Style
 
-[Detect from linter configs: ESLint, Prettier, Black, gofmt, rustfmt]
+[Detect from linter configs]
 
 ### Formatting
 ```bash
@@ -285,67 +344,36 @@ Settings for this project:
 [format command]
 ```
 
-### Conventions
-- [Detected naming conventions]
-- [Import ordering rules]
-- [File organization patterns]
-
 ## Git Workflow
 
 ### Branch Naming
-[Infer from existing branches or suggest standard]
 - `feature/[ticket-id]-description`
 - `fix/[ticket-id]-description`
 - `chore/description`
 
 ### Commit Messages
-[Detect from commit history or suggest Conventional Commits]
+
+Use [Conventional Commits](https://conventionalcommits.org):
 ```
 type(scope): description
 
 [optional body]
-
-[optional footer]
 ```
 
 Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
 
 ### Pull Request Process
 
-1. Create feature branch from `main`/`develop`
+1. Create feature branch from `main`
 2. Make changes with tests
 3. Run `[test command]` locally
 4. Push and create PR
-5. Wait for CI checks
-6. Request review
-7. Squash and merge
+5. Address review feedback
+6. Squash and merge
 
 ## Testing Requirements
 
 - All new features require tests
 - Maintain or improve code coverage
 - Run `[test command]` before pushing
-
-## Documentation
-
-- Update relevant docs for user-facing changes
-- Add JSDoc/docstrings for public APIs
-- Update README if setup changes
 ```
-
----
-
-## Output: docs/developer/setup.md
-
-[Detailed version of setup steps with screenshots placeholders and detailed explanations for each step]
-
----
-
-## Completion Checklist
-
-- [ ] `docs/developer/README.md` - Complete developer guide
-- [ ] `docs/developer/contributing.md` - Contribution guidelines
-- [ ] `docs/developer/setup.md` - Detailed setup instructions
-- [ ] All commands verified against package.json/Makefile
-- [ ] Environment variables documented with purposes
-- [ ] Troubleshooting section populated

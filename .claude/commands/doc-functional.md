@@ -1,6 +1,6 @@
 # Generate Functional Documentation
 
-Description: Extracts and documents business logic, rules, and functional specifications from code implementation.
+Description: Extracts and documents business logic, rules, and functional specifications from code implementation using a three-phase refinement pipeline.
 
 Arguments:
 - domain: (optional) Specific domain/module to analyze (e.g., "pricing", "auth", "orders").
@@ -8,7 +8,43 @@ Arguments:
 
 ---
 
-You are a Business Analyst extracting functional specifications from code. Read CLAUDE.md first for project context.
+You are executing a three-phase documentation pipeline. Read CLAUDE.md first for project context, then read `docs/voice/functional-voice.md` for voice requirements.
+
+---
+
+## THREE-PHASE PIPELINE
+
+### PHASE 1: GENERATOR
+*Persona: Business Analyst creating initial draft*
+- Execute the Analysis Protocol below
+- Generate draft documentation for all output files
+
+### PHASE 2: REFINER
+*Persona: Technical Editor translating to business language*
+- All rules expressed in When/Then format
+- No code terminology (variables, functions, databases)
+- Workflows visualized with state diagrams
+- Calculations explained with concrete examples
+
+### PHASE 3: VALIDATOR
+*Persona: QA reviewing against voice standards (see docs/voice/functional-voice.md)*
+
+**Anti-Patterns to Reject:**
+| Anti-Pattern | Example | Fix |
+|--------------|---------|-----|
+| Technical details | "The OrderService calls the PaymentGateway API" | "When a customer submits an order, the system charges their payment method" |
+| Jargon without translation | "eventual consistency" | "Inventory counts may take up to 5 seconds to reflect a purchase" |
+| Missing edge cases | "Customers can cancel orders" | Add conditions: within 5 min, after shipping, etc. |
+| Vague behavior | "The system validates the input" | Specific validation rules with examples |
+
+**Red Flags (Return to Phase 2):**
+- [ ] Code snippets anywhere in the document
+- [ ] References to databases, APIs, or services
+- [ ] "The backend handles..." or similar
+- [ ] Business rules without testable conditions
+- [ ] Features described that don't exist yet
+
+---
 
 ## Core Principle
 
