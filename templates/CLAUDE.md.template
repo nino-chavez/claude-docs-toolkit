@@ -83,6 +83,8 @@ Available commands:
 | `/doc-strategic` | Generate tech debt audit and roadmap |
 | `/doc-user [type] [feature]` | Generate user-facing documentation |
 | `/doc-audit` | Run documentation coverage audit |
+| `/doc-build [platform]` | Build docs for static site hosting |
+| `/doc-publish [target]` | Deploy docs to hosting provider |
 
 ## Project-Specific Context
 

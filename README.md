@@ -52,6 +52,8 @@ After initialization, these commands are available:
 | `/doc-strategic` | Tech debt, roadmap, health assessment | `docs/strategic/` |
 | `/doc-user` | End-user guides (Diátaxis) | `docs/user/` |
 | `/doc-audit` | Coverage analysis, gap detection | `docs/audit-report.md` |
+| `/doc-build` | Transform docs for static site generators | `site/` |
+| `/doc-publish` | Deploy docs to hosting providers | Live URL |
 
 ## Documentation Structure
 
@@ -133,6 +135,40 @@ claude /doc-user type=guide feature=export
 claude /doc-strategic
 ```
 
+### Hosting Documentation
+
+Deploy your documentation as a static website:
+
+```bash
+# 1. Generate your documentation
+claude /doc-user type=tutorial feature=getting-started
+
+# 2. Build for your chosen platform
+claude /doc-build platform=jekyll layers=user
+
+# 3. Preview locally (optional)
+cd site && bundle install && bundle exec jekyll serve
+
+# 4. Deploy to hosting provider
+claude /doc-publish target=github-pages
+```
+
+**Supported Platforms:**
+
+| Platform | Best For | Command |
+|----------|----------|---------|
+| Jekyll (Just the Docs) | GitHub Pages native, simple setup | `platform=jekyll` |
+| Docusaurus | Larger projects, versioning, React ecosystem | `platform=docusaurus` |
+| MkDocs (Material) | Python projects, beautiful defaults | `platform=mkdocs` |
+
+**Supported Hosting:**
+
+| Provider | Features | Command |
+|----------|----------|---------|
+| GitHub Pages | Free, GitHub-native, auto-deploy | `target=github-pages` |
+| Vercel | Fast CDN, preview deployments | `target=vercel` |
+| Netlify | Form handling, serverless functions | `target=netlify` |
+
 ### Skill Arguments
 
 Most skills accept arguments for focused generation:
@@ -149,6 +185,12 @@ claude /doc-strategic depth=quick
 
 # Focus areas
 claude /doc-ops focus=cicd
+
+# Build for different platforms
+claude /doc-build platform=docusaurus layers=user,developer
+
+# Deploy with custom domain
+claude /doc-publish target=github-pages domain=docs.example.com
 ```
 
 ## The Seven Documentation Layers
